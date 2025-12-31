@@ -1,0 +1,24 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+// Importamos el componente principal del catálogo
+// We import the main catalog component
+import App from './VallunosCatalogo.jsx'; 
+
+// 1. Obtener el punto de montaje del DOM (el div#root de public/index.html)
+// Get the DOM mount point (the div#root from public/index.html)
+const container = document.getElementById('root');
+const root = createRoot(container);
+
+// 2. Renderizar el componente principal de la aplicación dentro del root.
+// Render the main application component within the root.
+// Se envuelve en <React.StrictMode> para chequeos de buenas prácticas.
+// It is wrapped in <React.StrictMode> for best practice checks.
+root.render(
+  <React.StrictMode>
+    {/* El componente App es VallunosCatalogo.jsx */}
+    <App />
+  </React.StrictMode>
+);
+
+// Este script inicia la aplicación React.
+// This script starts the React application.

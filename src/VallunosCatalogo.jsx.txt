@@ -1,0 +1,309 @@
+import React, { useState, useEffect, useCallback } from 'react';
+
+// --- DEFINICIÓN DE DATOS Y CONFIGURACIÓN ---
+
+const PRODUCTS = [
+    { id: 1, name: "Pinchos de Pollo Clásico", description: "Jugosos cubos de pechuga, marinados con especias tradicionales. ¡Listos para la brasa!", weight: "500g", prompt: "Gourmet, brightly lit photo of seasoned chicken skewers (pinchos) ready for grilling, close-up, high detail. Shot on a rustic wooden board." },
+    { id: 2, name: "Chorizos de Pollo Ranchero", description: "El toque ahumado que buscabas. Más sabor a asado, menos grasa. ¡Familiar!", weight: "6 unidades", prompt: "Appetizing photo of rustic chicken sausages (chorizos) with ranchero spices, sizzling on a grill, deep colors, fresh herbs." },
+    { id: 3, name: "Alas Apanadas Crunchy", description: "Máximo crunch y sabor. Perfectas para compartir o una cena rápida. ¡Un éxito!", weight: "1 Kg", prompt: "Close-up of golden, crunchy fried chicken wings (alas apanadas) stacked on a wooden board, high saturation, steam rising." },
+    { id: 4, name: "Mini Snacks de Pechuga", description: "Deditos de pechuga listos para freír. ¡El snack favorito de los más pequeños!", weight: "400g", prompt: "Photo of small, crispy chicken nuggets (deditos de pechuga) served on a colorful platter with ketchup and dipping sauces, perfect for children." },
+    { id: 5, name: "Filetes de Pechuga Apanados", description: "Pechuga entera con un empanizado dorado perfecto. ¡El clásico que no falla!", weight: "600g", prompt: "Restaurant-quality photo of two large, breaded chicken fillets (filetes de pechuga) on a white plate, served with lemon slice, high contrast." },
+    { id: 6, name: "Muslos Deshuesados Listos", description: "Más jugosidad, sin hueso para mayor comodidad en tus recetas al horno o asadas.", weight: "750g", prompt: "Juicy, marinated, boneless chicken thighs (muslos deshuesados) arranged neatly on butcher paper, fresh cilantro and lime in the background." },
+    { id: 7, name: "Patas de Pollo Frescas", description: "Ideales para caldos y guisos. La base perfecta para el sancocho tradicional valluno.", weight: "1.5 Kg", prompt: "Clean, close-up shot of raw, fresh chicken legs (patas de pollo) with skin, suitable for soup or stew, placed on a light background." },
+    { id: 8, name: "Pollo Despresado Listo", description: "Las piezas básicas del pollo, cortadas y listas para cualquier gran comida familiar.", weight: "1.8 Kg", prompt: "Assortment of raw, fresh, cut chicken parts (pollo despresado) beautifully packaged and labelled for family sale, emphasizing quality and freshness." }
+];
+
+const MAX_RETRIES = 3;
+const IMAGE_MODEL = 'imagen-4.0-generate-001';
+const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${IMAGE_MODEL}:predict?key=`; // Key is handled by Canvas environment
+
+// --- FUNCIONES DE UTILIDAD ---
+
+/**
+ * Función para generar la URL de imagen usando la API de Google, con reintentos.
+ * Function to generate the image URL using the Google API, with retries.
+ * @param {string} prompt The text prompt to generate the image.
+ * @returns {Promise<string|null>} Base64 URL of the generated image or null on error.
+ */
+const generateImageWithRetry = async (prompt, retries = 0) => {
+    const payload = {
+        instances: [{ prompt: prompt }],
+        parameters: { "sampleCount": 1 }
+    };
+
+    const options = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    };
+
+    try {
+        const response = await fetch(`${API_URL}`, options);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const result = await response.json();
+        const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
+
+        if (base64Data) {
+            return `data:image/png;base64,${base64Data}`;
+        } else {
+            throw new Error("No image data received.");
+        }
+    } catch (error) {
+        if (retries < MAX_RETRIES) {
+            const delay = Math.pow(2, retries) * 1000; // 1s, 2s, 4s...
+            await new Promise(resolve => setTimeout(resolve, delay));
+            return generateImageWithRetry(prompt, retries + 1);
+        }
+        console.error("Failed after max retries:", error);
+        return `https://placehold.co/600x400/991B1B/FBBF24?text=ERROR+CARGA`;
+    }
+};
+
+// --- COMPONENTES DE UI ---
+
+/**
+ * Componente Tarjeta de Producto (ProductCard).
+ * Product Card Component.
+ * @param {{ product: object, onBuy: function, imageUrl: string }} props
+ */
+const ProductCard = React.memo(({ product, onBuy, imageUrl }) => {
+    return (
+        <div className="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
+            <div className="h-48 bg-gray-100 flex items-center justify-center relative image-container">
+                <img
+                    src={imageUrl || `https://placehold.co/600x400/FBBF24/991B1B?text=Cargando...`}
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                />
+            </div>
+            <div className="p-5">
+                <h4 className="text-2xl font-bold text-red-900 mb-2">{product.name}</h4>
+                <p className="text-gray-600 text-sm mb-4">{product.description}</p>
+                <button
+                    onClick={() => onBuy(product.name)}
+                    className="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg"
+                >
+                    Comprar ({product.weight})
+                </button>
+            </div>
+        </div>
+    );
+});
+
+/**
+ * Componente Modal Personalizado (CustomModal).
+ * Custom Modal Component (used instead of alert()).
+ * @param {{ title: string, message: string, onClose: function }} props
+ */
+const CustomModal = ({ title, message, onClose }) => {
+    if (!title) return null;
+
+    return (
+        <div className="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 transform transition-all duration-300 scale-100 border-t-8 border-emerald-600">
+                <h5 className="text-3xl font-black text-red-900 mb-4">{title}</h5>
+                <p className="text-gray-700 mb-6 text-lg">{message}</p>
+                <div className="flex justify-end">
+                    <button
+                        onClick={onClose}
+                        className="btn-primary text-white font-bold py-2 px-6 rounded-lg shadow-md hover:shadow-xl"
+                    >
+                        ¡Entendido!
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+// --- COMPONENTE PRINCIPAL ---
+
+const App = () => {
+    const [modal, setModal] = useState({ title: '', message: '' });
+    const [progress, setProgress] = useState(0);
+    const [imageUrls, setImageUrls] = useState({});
+    const [isLoading, setIsLoading] = useState(true);
+
+    // 1. Manejador de Compra (Muestra el modal)
+    // Buy Handler (Shows the modal)
+    const handleBuy = (productName) => {
+        setModal({
+            title: `Añadir a Carrito: ${productName}`,
+            message: `¡Has seleccionado ${productName}! Las imágenes han sido generadas por IA para hacer este sitio más llamativo. Para comprar de verdad, usa el botón "🛒 PIDE AQUÍ!" en la cabecera o los botones flotantes de contacto.`,
+        });
+    };
+
+    // 2. Lógica de Generación de Imágenes (useEffect)
+    // Image Generation Logic (useEffect)
+    const loadImages = useCallback(async () => {
+        const generatedUrls = {};
+        for (let i = 0; i < PRODUCTS.length; i++) {
+            const product = PRODUCTS[i];
+            const url = await generateImageWithRetry(product.prompt);
+            generatedUrls[product.id] = url;
+            setImageUrls(prevUrls => ({ ...prevUrls, [product.id]: url }));
+            setProgress(((i + 1) / PRODUCTS.length) * 100);
+        }
+        setIsLoading(false);
+    }, []);
+
+    useEffect(() => {
+        loadImages();
+    }, [loadImages]);
+
+    return (
+        <>
+            {/* 0. Estilos Críticos (Global Styles for Tailwind) */}
+            <style>{`
+                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+                body {
+                    font-family: 'Inter', sans-serif;
+                    background-color: #FFFBEB;
+                }
+                .header-bg {
+                    background-color: #991B1B;
+                }
+                .accent-color {
+                    color: #FBBF24;
+                }
+                .btn-primary {
+                    background-color: #059669;
+                    transition: all 0.3s ease-in-out;
+                    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);
+                }
+                .btn-primary:hover {
+                    background-color: #047857;
+                    transform: scale(1.02);
+                }
+                .product-card {
+                    border: 3px solid #FBBF24;
+                    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+                    position: relative;
+                }
+                .product-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 15px 30px rgba(153, 27, 27, 0.2);
+                }
+                .card-symbol::after {
+                    content: '🐔';
+                    position: absolute;
+                    top: 5px;
+                    right: 5px;
+                    font-size: 2rem;
+                    opacity: 0.15;
+                    z-index: 1;
+                }
+                .loader-bar {
+                    height: 100%;
+                    transition: width 0.5s ease-out;
+                    background-color: #FBBF24;
+                }
+            `}</style>
+
+            <div className="min-h-screen">
+                {/* 1. Header / Navigation */}
+                <header className="header-bg shadow-2xl sticky top-0 z-20">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex items-center justify-between h-24">
+                            <div className="flex-shrink-0 flex items-center">
+                                <span className="text-6xl mr-3" aria-label="Chicken Leg Emoji">🍗</span>
+                                <h1 className="text-5xl font-extrabold text-white leading-tight">
+                                    VALLUNOS
+                                    <span className="accent-color text-2xl font-semibold block leading-none">Sabor del Campo a la Mesa</span>
+                                </h1>
+                            </div>
+                            <nav className="sm:ml-6 flex items-center">
+                                <a href="#" className="btn-primary text-white px-6 py-3 rounded-full text-lg font-black shadow-lg hover:shadow-xl uppercase tracking-wider">
+                                    🛒 PIDE AQUÍ!
+                                </a>
+                            </nav>
+                        </div>
+                    </div>
+                </header>
+
+                {/* Floating Contact Buttons */}
+                <div className="fixed bottom-6 right-6 z-50 flex flex-col space-y-3">
+                    <a href="https://wa.me/573001234567" target="_blank" className="bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-2xl transition duration-300 transform hover:scale-110" aria-label="WhatsApp de Contacto">
+                        <span className="text-3xl">💬</span>
+                    </a>
+                    <a href="tel:+573001234567" className="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-2xl transition duration-300 transform hover:scale-110" aria-label="Línea de Servicio al Cliente">
+                        <span className="text-3xl">📞</span>
+                    </a>
+                </div>
+
+                <main className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                    {/* Brand Video Banner Section */}
+                    <section className="mb-16">
+                        <div className="bg-red-900 rounded-3xl shadow-2xl p-4">
+                            <h2 className="text-3xl font-black text-white text-center mb-4">Conoce Nuestro Compromiso de Sabor</h2>
+                            <div className="relative overflow-hidden w-full" style={{ paddingTop: '56.25%' }}>
+                                <iframe className="absolute top-0 left-0 w-full h-full rounded-2xl border-4 border-yellow-400"
+                                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=1&autoplay=0"
+                                    title="Video de Marca Vallunos"
+                                    frameBorder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen>
+                                </iframe>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Main / Hero Section */}
+                    <section className="text-center mb-16 p-8 md:p-12 bg-white rounded-3xl shadow-3xl border-b-8 border-emerald-600">
+                        <h2 className="text-5xl sm:text-6xl font-black text-red-900 mb-4 tracking-tight">
+                            ¡La Calidad <span className="accent-color">Que Despierta</span> el Apetito!
+                        </h2>
+                        <p className="text-xl text-gray-700 max-w-4xl mx-auto font-medium">
+                            Descubre nuestra selección artesanal. Pollo con el sabor, la frescura y la jugosidad que solo la tradición familiar puede ofrecer.
+                        </p>
+                    </section>
+
+                    {/* Catalog Container and Loading Bar */}
+                    <div className={`mb-10 p-5 bg-red-100 rounded-xl shadow-inner border border-red-300 transition-opacity duration-500 ${isLoading ? 'opacity-100' : 'opacity-0 hidden'}`}>
+                        <h3 className="text-2xl font-bold text-red-900 mb-2">
+                            Generando Imágenes Atractivas...
+                        </h3>
+                        <div className="w-full h-4 bg-gray-200 rounded-full overflow-hidden">
+                            <div className="loader-bar" style={{ width: `${progress}%` }}></div>
+                        </div>
+                    </div>
+
+                    {/* Product Grid (Cards) */}
+                    <div className={`grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 transition-opacity duration-500 ${isLoading ? 'opacity-0' : 'opacity-100'}`}>
+                        {PRODUCTS.map(product => (
+                            <ProductCard
+                                key={product.id}
+                                product={product}
+                                onBuy={handleBuy}
+                                imageUrl={imageUrls[product.id]}
+                            />
+                        ))}
+                    </div>
+                </main>
+
+                {/* Footer */}
+                <footer className="header-bg mt-16">
+                    <div className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8 text-center">
+                        <div className="flex items-center justify-center mb-4">
+                            <span className="text-4xl mr-3" aria-label="Delivery Truck Emoji">🚚</span>
+                            <p className="text-white text-xl font-bold">¡Llevamos la tradición a tu mesa!</p>
+                        </div>
+                        <p className="accent-color text-sm">© 2025 Vallunos. El sabor auténtico del Valle.</p>
+                    </div>
+                </footer>
+            </div>
+            
+            {/* Modal */}
+            <CustomModal
+                title={modal.title}
+                message={modal.message}
+                onClose={() => setModal({ title: '', message: '' })}
+            />
+        </>
+    );
+};
+
+export default App;

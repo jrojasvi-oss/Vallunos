@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vallunos | Catálogo Premium Dinámico</title>
+    <!-- Carga de Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de color y fuente vibrantes -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFBEB; /* Amarillo muy claro, cálido */
+        }
+        .header-bg {
+            background-color: #991B1B; /* Rojo profundo, premium */
+        }
+        .accent-color {
+            color: #FBBF24; /* Amarillo dorado, llamativo */
+        }
+        .btn-primary {
+            background-color: #059669; /* Verde Esmeralda vibrante para Frescura */
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);
+        }
+        .btn-primary:hover {
+            background-color: #047857; /* Verde más oscuro al hover */
+            transform: scale(1.02);
+        }
+        .product-card {
+            border: 3px solid #FBBF24; /* Marco dorado para destacar */
+            transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(153, 27, 27, 0.2);
+        }
+        /* Estilo para el símbolo de "Galpón" */
+        .card-symbol::after {
+            content: '🐔';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 2rem;
+            opacity: 0.15;
+            z-index: 1;
+        }
+        .loader-bar {
+            height: 100%;
+            transition: width 0.5s ease-out;
+            background-color: #FBBF24; /* El amarillo vibrante como barra de progreso */
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- 1. Encabezado / Navegación (Header) -->
+    <header class="header-bg shadow-2xl sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                <!-- Logo con Logotipo de Pollo Familiar -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-6xl mr-3" aria-label="Chicken Leg Emoji">🍗</span>
+                    <h1 class="text-5xl font-extrabold text-white leading-tight">
+                        VALLUNOS
+                        <span class="accent-color text-2xl font-semibold block leading-none">Sabor del Campo a la Mesa</span>
+                    </h1>
+                </div>
+                <!-- Botón Principal Pide Aquí! -->
+                <nav class="sm:ml-6 flex items-center">
+                    <!-- Este es el enlace principal, satisfaciendo la solicitud de "j. Elance a pse" -->
+                    <a href="#" class="btn-primary text-white px-6 py-3 rounded-full text-lg font-black shadow-lg hover:shadow-xl uppercase tracking-wider">
+                        🛒 PIDE AQUÍ!
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nuevo: Botones Flotantes de Contacto (WhatsApp y Line) -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col space-y-3">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/573001234567" target="_blank" class="bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-2xl transition duration-300 transform hover:scale-110" aria-label="WhatsApp de Contacto">
+            <span class="text-3xl">💬</span>
+        </a>
+        <!-- Line/Teléfono de Servicio (Utilizando un emoji de llamada como logo) -->
+        <a href="tel:+573001234567" class="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-2xl transition duration-300 transform hover:scale-110" aria-label="Línea de Servicio al Cliente">
+            <span class="text-3xl">📞</span>
+        </a>
+    </div>
+
+    <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
+        <!-- Nuevo: Sección de Video Banner de Marca -->
+        <section class="mb-16">
+            <div class="bg-red-900 rounded-3xl shadow-2xl p-4">
+                <h2 class="text-3xl font-black text-white text-center mb-4">Conoce Nuestro Compromiso de Sabor</h2>
+                <!-- Video Responsive Placeholder (Relación de aspecto 16:9) -->
+                <div class="relative overflow-hidden w-full" style="padding-top: 56.25%;">
+                    <!-- Placeholder de Video de Marca: Mostrará la marca y el producto -->
+                    <!-- Se utiliza un iframe con un video de ejemplo para la demostración -->
+                    <iframe class="absolute top-0 left-0 w-full h-full rounded-2xl border-4 border-yellow-400"
+                        src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=1&autoplay=0"
+                        title="Video de Marca Vallunos"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Sección Principal / Hero -->
+        <section class="text-center mb-16 p-8 md:p-12 bg-white rounded-3xl shadow-3xl border-b-8 border-emerald-600">
+            <h2 class="text-5xl sm:text-6xl font-black text-red-900 mb-4 tracking-tight">
+                ¡La Calidad <span class="accent-color">Que Despierta</span> el Apetito!
+            </h2>
+            <p class="text-xl text-gray-700 max-w-4xl mx-auto font-medium">
+                Descubre nuestra selección artesanal. Pollo con el sabor, la frescura y la jugosidad que solo la tradición familiar puede ofrecer.
+            </p>
+        </section>
+
+        <!-- 3. Contenedor del Catálogo y Barra de Carga -->
+        <div id="loading-container" class="mb-10 p-5 bg-red-100 rounded-xl shadow-inner border border-red-300">
+            <h3 class="text-2xl font-bold text-red-900 mb-2">
+                Generando Imágenes Atractivas...
+            </h3>
+            <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden">
+                <div id="progress-bar" class="loader-bar" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- 4. Grid de Productos (Cards) - Las imágenes se inyectarán aquí -->
+        <div id="product-grid" class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 opacity-0 transition duration-500">
+            <!-- Las tarjetas de producto se mantendrán, con el contenedor de imagen listo -->
+
+            <!-- Producto 1: Pinchos de Pollo -->
+            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
+                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Pinchos de Pollo Clásico">
+                    <img id="img-1" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Pinchos de Pollo" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-2xl font-bold text-red-900 mb-2">Pinchos de Pollo Clásico</h4>
+                    <p class="text-gray-600 text-sm mb-4">Jugosos cubos de pechuga, marinados con especias tradicionales. ¡Listos para la brasa!</p>
+                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
+                        Comprar (500g)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 2: Chorizos de Pollo -->
+            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
+                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Chorizos de Pollo Ranchero">
+                    <img id="img-2" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Chorizos de Pollo" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-2xl font-bold text-red-900 mb-2">Chorizos de Pollo Ranchero</h4>
+                    <p class="text-gray-600 text-sm mb-4">El toque ahumado que buscabas. Más sabor a asado, menos grasa. ¡Familiar!</p>
+                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
+                        Comprar (6 unidades)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 3: Alas Apanadas -->
+            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
+                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Alas Apanadas Crunchy Estilo Familiar">
+                    <img id="img-3" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Alas Apanadas" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-2xl font-bold text-red-900 mb-2">Alas Apanadas Crunchy</h4>
+                    <p class="text-gray-600 text-sm mb-4">Máximo crunch y sabor. Perfectas para compartir o una cena rápida. ¡Un éxito!</p>
+                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
+                        Comprar (1 Kg)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 4: Mini Snacks de Pechuga -->
+            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
+                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Mini Snacks de Pechuga para Niños">
+                    <img id="img-4" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Mini Snacks de Pechuga" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-2xl font-bold text-red-900 mb-2">Mini Snacks de Pechuga</h4>
+                    <p class="text-gray-600 text-sm mb-4">Deditos de pechuga listos para freír. ¡El snack favorito de los más pequeños!</p>
+                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
+                        Comprar (400g)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 5: Filetes de Pechuga -->
+            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
+                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Filetes de Pechuga Apanados de alta calidad">
+                    <img id="img-5" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Filetes de Pechuga" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-2xl font-bold text-red-900 mb-2">Filetes de Pechuga Apanados</h4>
+                    <p class="text-gray-600 text-sm mb-4">Pechuga entera con un empanizado dorado perfecto. ¡El clásico que no falla!</p>
+                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
+                        Comprar (600g)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 6: Muslos Deshuesados -->
+            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
+                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Muslos Deshuesados de Pollo listos para cocinar">
+                    <img id="img-6" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Muslos Deshuesados" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-2xl font-bold text-red-900 mb-2">Muslos Deshuesados Listos</h4>
+                    <p class="text-gray-600 text-sm mb-4">Más jugosidad, sin hueso para mayor comodidad en tus recetas al horno o asadas.</p>
+                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
+                        Comprar (750g)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 7: Patas de Pollo Frescas -->
+            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
+                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Patas de Pollo Frescas con la piel para sancocho">
+                    <img id="img-7" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Patas de Pollo" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-2xl font-bold text-red-900 mb-2">Patas de Pollo Frescas</h4>
+                    <p class="text-gray-600 text-sm mb-4">Ideales para caldos y guisos. La base perfecta para el sancocho tradicional valluno.</p>
+                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
+                        Comprar (1.5 Kg)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto 8: Pollo Entero Despresado -->
+            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
+                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Pollo Entero Despresado en partes iguales, fresco">
+                    <img id="img-8" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Pollo Despresado" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <h4 class="text-2xl font-bold text-red-900 mb-2">Pollo Despresado Listo</h4>
+                    <p class="text-gray-600 text-sm mb-4">Las piezas básicas del pollo, cortadas y listas para cualquier gran comida familiar.</p>
+                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
+                        Comprar (1.8 Kg)
+                    </button>
+                </div>
+            </div>
+
+        </div> <!-- Fin Grid -->
+    </main>
+
+    <!-- 5. Pie de Página (Footer) -->
+    <footer class="header-bg mt-16">
+        <div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <span class="text-4xl mr-3" aria-label="Delivery Truck Emoji">🚚</span>
+                <p class="text-white text-xl font-bold">¡Llevamos la tradición a tu mesa!</p>
+            </div>
+            <p class="accent-color text-sm">© 2025 Vallunos. El sabor auténtico del Valle.</p>
+        </div>
+    </footer>
+
+    <!-- Script de Interacción y Generación de Imágenes (IMAGEN-4.0-GENERATE-001) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Configuración Global ---
+            const IMAGE_MODEL = 'imagen-4.0-generate-001';
+            const API_KEY = ""; // La clave se inyecta en el entorno de Canvas
+            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${IMAGE_MODEL}:predict?key=${API_KEY}`;
+            const products = [
+                { id: 1, prompt: "Gourmet, brightly lit photo of seasoned chicken skewers (pinchos) ready for grilling, close-up, high detail. Shot on a rustic wooden board." },
+                { id: 2, prompt: "Appetizing photo of rustic chicken sausages (chorizos) with ranchero spices, sizzling on a grill, deep colors, fresh herbs." },
+                { id: 3, prompt: "Close-up of golden, crunchy fried chicken wings (alas apanadas) stacked on a wooden board, high saturation, steam rising." },
+                { id: 4, prompt: "Photo of small, crispy chicken nuggets (deditos de pechuga) served on a colorful platter with ketchup and dipping sauces, perfect for children." },
+                { id: 5, prompt: "Restaurant-quality photo of two large, breaded chicken fillets (filetes de pechuga) on a white plate, served with lemon slice, high contrast." },
+                { id: 6, prompt: "Juicy, marinated, boneless chicken thighs (muslos deshuesados) arranged neatly on butcher paper, fresh cilantro and lime in the background." },
+                { id: 7, prompt: "Clean, close-up shot of raw, fresh chicken legs (patas de pollo) with skin, suitable for soup or stew, placed on a light background." },
+                { id: 8, prompt: "Assortment of raw, fresh, cut chicken parts (pollo despresado) beautifully packaged and labelled for family sale, emphasizing quality and freshness." }
+            ];
+            const maxRetries = 3;
+
+            const progressBar = document.getElementById('progress-bar');
+            const productGrid = document.getElementById('product-grid');
+            const loadingContainer = document.getElementById('loading-container');
+
+            // --- Funciones del Modal (en lugar de alert()) ---
+            function showModal(title, message) {
+                if (document.getElementById('custom-alert-modal')) {
+                    document.getElementById('custom-alert-modal').remove();
+                }
+
+                const modalHTML = `
+                    <div id="custom-alert-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
+                        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 transform transition-all duration-300 scale-100 border-t-8 border-emerald-600">
+                            <h5 class="text-3xl font-black text-red-900 mb-4">${title}</h5>
+                            <p class="text-gray-700 mb-6 text-lg">${message}</p>
+                            <div class="flex justify-end">
+                                <button id="modal-close-btn" class="btn-primary text-white font-bold py-2 px-6 rounded-lg shadow-md hover:shadow-xl">
+                                    ¡Entendido!
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+                const modal = document.getElementById('custom-alert-modal');
+                const closeBtn = document.getElementById('modal-close-btn');
+
+                closeBtn.addEventListener('click', () => modal.remove());
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) modal.remove();
+                });
+            }
+
+            // --- Lógica de Generación de Imagen (Con Reintento Exponencial) ---
+            async function fetchWithRetry(url, options, retries = 0) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (error) {
+                    if (retries < maxRetries) {
+                        const delay = Math.pow(2, retries) * 1000; // 1s, 2s, 4s...
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        return fetchWithRetry(url, options, retries + 1);
+                    }
+                    console.error("Failed after max retries:", error);
+                    throw error;
+                }
+            }
+
+            async function generateImage(product, index) {
+                const payload = {
+                    instances: [{ prompt: product.prompt }],
+                    parameters: { "sampleCount": 1 }
+                };
+
+                const options = {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                };
+
+                try {
+                    const result = await fetchWithRetry(API_URL, options);
+                    const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
+
+                    if (base64Data) {
+                        const imageUrl = `data:image/png;base64,${base64Data}`;
+                        const imgElement = document.getElementById(`img-${product.id}`);
+                        if (imgElement) {
+                            imgElement.src = imageUrl;
+                            imgElement.alt = product.prompt;
+                        }
+                    } else {
+                        throw new Error("No image data received.");
+                    }
+                } catch (error) {
+                    console.error(`Error generando imagen para el producto ${product.id}:`, error);
+                    // Fallback to a themed placeholder on failure
+                    const imgElement = document.getElementById(`img-${product.id}`);
+                    if (imgElement) {
+                        imgElement.src = `https://placehold.co/600x400/991B1B/FBBF24?text=ERROR+AL+CARGAR+IMAGEN`;
+                    }
+                } finally {
+                    // Update progress bar
+                    const newProgress = ((index + 1) / products.length) * 100;
+                    progressBar.style.width = `${newProgress}%`;
+                }
+            }
+
+            // --- Inicialización: Generar todas las imágenes ---
+            async function initializeGallery() {
+                const imageGenerationPromises = products.map((product, index) =>
+                    generateImage(product, index)
+                );
+
+                await Promise.all(imageGenerationPromises);
+
+                // Ocultar barra de carga y mostrar grid
+                loadingContainer.style.display = 'none';
+                productGrid.classList.remove('opacity-0');
+                productGrid.classList.add('opacity-100');
+
+                // Bindear eventos de compra
+                document.querySelectorAll('.product-card button').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const productName = e.target.closest('.product-card').querySelector('h4').textContent;
+                        showModal(`Añadir a Carrito: ${productName}`, `¡Has seleccionado ${productName}! Las imágenes han sido generadas por IA para hacer este sitio más llamativo. Para comprar de verdad, usa el botón "PIDE AQUÍ!" en la cabecera o los botones flotantes de contacto.`);
+                    });
+                });
+            }
+
+            // Iniciar la galería al cargar la página
+            initializeGallery();
+        });
+    </script>
+</body>
+</html>
