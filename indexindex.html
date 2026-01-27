@@ -3,402 +3,312 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vallunos | Catálogo Premium Dinámico</title>
-    <!-- Carga de Tailwind CSS CDN -->
+    <title>Presentación Colectivo Siembra</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Configuración de color y fuente vibrantes -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #FFFBEB; /* Amarillo muy claro, cálido */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; overflow: hidden; }
+        .slide-enter { animation: slideIn 0.5s ease-out forwards; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .header-bg {
-            background-color: #991B1B; /* Rojo profundo, premium */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
         }
-        .accent-color {
-            color: #FBBF24; /* Amarillo dorado, llamativo */
-        }
-        .btn-primary {
-            background-color: #059669; /* Verde Esmeralda vibrante para Frescura */
-            transition: all 0.3s ease-in-out;
-            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.4);
-        }
-        .btn-primary:hover {
-            background-color: #047857; /* Verde más oscuro al hover */
-            transform: scale(1.02);
-        }
-        .product-card {
-            border: 3px solid #FBBF24; /* Marco dorado para destacar */
-            transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
-            position: relative;
-        }
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(153, 27, 27, 0.2);
-        }
-        /* Estilo para el símbolo de "Galpón" */
-        .card-symbol::after {
-            content: '🐔';
-            position: absolute;
-            top: 5px;
-            right: 5px;
-            font-size: 2rem;
-            opacity: 0.15;
-            z-index: 1;
-        }
-        .loader-bar {
-            height: 100%;
-            transition: width 0.5s ease-out;
-            background-color: #FBBF24; /* El amarillo vibrante como barra de progreso */
-        }
+        /* Custom Scrollbar for content overflow */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     </style>
 </head>
-<body class="min-h-screen">
+<body class="bg-gray-900 h-screen w-screen flex flex-col items-center justify-center relative">
 
-    <!-- 1. Encabezado / Navegación (Header) -->
-    <header class="header-bg shadow-2xl sticky top-0 z-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-24">
-                <!-- Logo con Logotipo de Pollo Familiar -->
-                <div class="flex-shrink-0 flex items-center">
-                    <span class="text-6xl mr-3" aria-label="Chicken Leg Emoji">🍗</span>
-                    <h1 class="text-5xl font-extrabold text-white leading-tight">
-                        VALLUNOS
-                        <span class="accent-color text-2xl font-semibold block leading-none">Sabor del Campo a la Mesa</span>
-                    </h1>
-                </div>
-                <!-- Botón Principal Pide Aquí! -->
-                <nav class="sm:ml-6 flex items-center">
-                    <!-- Este es el enlace principal, satisfaciendo la solicitud de "j. Elance a pse" -->
-                    <a href="#" class="btn-primary text-white px-6 py-3 rounded-full text-lg font-black shadow-lg hover:shadow-xl uppercase tracking-wider">
-                        🛒 PIDE AQUÍ!
-                    </a>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <!-- Nuevo: Botones Flotantes de Contacto (WhatsApp y Line) -->
-    <div class="fixed bottom-6 right-6 z-50 flex flex-col space-y-3">
-        <!-- WhatsApp -->
-        <a href="https://wa.me/573001234567" target="_blank" class="bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-2xl transition duration-300 transform hover:scale-110" aria-label="WhatsApp de Contacto">
-            <span class="text-3xl">💬</span>
-        </a>
-        <!-- Line/Teléfono de Servicio (Utilizando un emoji de llamada como logo) -->
-        <a href="tel:+573001234567" class="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-2xl transition duration-300 transform hover:scale-110" aria-label="Línea de Servicio al Cliente">
-            <span class="text-3xl">📞</span>
-        </a>
+    <!-- Background Decoration -->
+    <div class="absolute inset-0 z-0 overflow-hidden opacity-30">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-green-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-yellow-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
     </div>
 
-    <main class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <!-- Main Container -->
+    <div class="z-10 w-full max-w-5xl px-4 h-full max-h-[85vh] flex flex-col">
+        
+        <!-- Header / Progress -->
+        <div class="flex justify-between items-center mb-4 text-white">
+            <h1 class="text-xl font-bold tracking-wider flex items-center gap-2">
+                <i class="fas fa-seedling text-green-400"></i> COLECTIVO SIEMBRA
+            </h1>
+            <div class="text-sm opacity-80 font-mono bg-white/10 px-3 py-1 rounded-full" id="slide-counter">1 / 6</div>
+        </div>
 
-        <!-- Nuevo: Sección de Video Banner de Marca -->
-        <section class="mb-16">
-            <div class="bg-red-900 rounded-3xl shadow-2xl p-4">
-                <h2 class="text-3xl font-black text-white text-center mb-4">Conoce Nuestro Compromiso de Sabor</h2>
-                <!-- Video Responsive Placeholder (Relación de aspecto 16:9) -->
-                <div class="relative overflow-hidden w-full" style="padding-top: 56.25%;">
-                    <!-- Placeholder de Video de Marca: Mostrará la marca y el producto -->
-                    <!-- Se utiliza un iframe con un video de ejemplo para la demostración -->
-                    <iframe class="absolute top-0 left-0 w-full h-full rounded-2xl border-4 border-yellow-400"
-                        src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=1&autoplay=0"
-                        title="Video de Marca Vallunos"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. Sección Principal / Hero -->
-        <section class="text-center mb-16 p-8 md:p-12 bg-white rounded-3xl shadow-3xl border-b-8 border-emerald-600">
-            <h2 class="text-5xl sm:text-6xl font-black text-red-900 mb-4 tracking-tight">
-                ¡La Calidad <span class="accent-color">Que Despierta</span> el Apetito!
-            </h2>
-            <p class="text-xl text-gray-700 max-w-4xl mx-auto font-medium">
-                Descubre nuestra selección artesanal. Pollo con el sabor, la frescura y la jugosidad que solo la tradición familiar puede ofrecer.
-            </p>
-        </section>
-
-        <!-- 3. Contenedor del Catálogo y Barra de Carga -->
-        <div id="loading-container" class="mb-10 p-5 bg-red-100 rounded-xl shadow-inner border border-red-300">
-            <h3 class="text-2xl font-bold text-red-900 mb-2">
-                Generando Imágenes Atractivas...
-            </h3>
-            <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden">
-                <div id="progress-bar" class="loader-bar" style="width: 0%;"></div>
+        <!-- Slide Content Area -->
+        <div class="flex-1 relative perspective-1000 min-h-0">
+            <div id="slide-container" class="w-full h-full flex items-center justify-center">
+                <!-- Slides will be injected here by JS -->
             </div>
         </div>
 
-        <!-- 4. Grid de Productos (Cards) - Las imágenes se inyectarán aquí -->
-        <div id="product-grid" class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 opacity-0 transition duration-500">
-            <!-- Las tarjetas de producto se mantendrán, con el contenedor de imagen listo -->
-
-            <!-- Producto 1: Pinchos de Pollo -->
-            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
-                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Pinchos de Pollo Clásico">
-                    <img id="img-1" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Pinchos de Pollo" class="w-full h-full object-cover">
-                </div>
-                <div class="p-5">
-                    <h4 class="text-2xl font-bold text-red-900 mb-2">Pinchos de Pollo Clásico</h4>
-                    <p class="text-gray-600 text-sm mb-4">Jugosos cubos de pechuga, marinados con especias tradicionales. ¡Listos para la brasa!</p>
-                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
-                        Comprar (500g)
-                    </button>
-                </div>
+        <!-- Navigation Controls -->
+        <div class="flex justify-between items-center mt-6">
+            <button onclick="prevSlide()" class="bg-white/10 hover:bg-white/20 text-white px-5 py-2 rounded-lg transition backdrop-blur-sm border border-white/20 flex items-center gap-2 text-sm md:text-base">
+                <i class="fas fa-arrow-left"></i> Anterior
+            </button>
+            
+            <div class="flex space-x-2" id="dots-container">
+                <!-- Dots generated by JS -->
             </div>
 
-            <!-- Producto 2: Chorizos de Pollo -->
-            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
-                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Chorizos de Pollo Ranchero">
-                    <img id="img-2" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Chorizos de Pollo" class="w-full h-full object-cover">
-                </div>
-                <div class="p-5">
-                    <h4 class="text-2xl font-bold text-red-900 mb-2">Chorizos de Pollo Ranchero</h4>
-                    <p class="text-gray-600 text-sm mb-4">El toque ahumado que buscabas. Más sabor a asado, menos grasa. ¡Familiar!</p>
-                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
-                        Comprar (6 unidades)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Producto 3: Alas Apanadas -->
-            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
-                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Alas Apanadas Crunchy Estilo Familiar">
-                    <img id="img-3" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Alas Apanadas" class="w-full h-full object-cover">
-                </div>
-                <div class="p-5">
-                    <h4 class="text-2xl font-bold text-red-900 mb-2">Alas Apanadas Crunchy</h4>
-                    <p class="text-gray-600 text-sm mb-4">Máximo crunch y sabor. Perfectas para compartir o una cena rápida. ¡Un éxito!</p>
-                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
-                        Comprar (1 Kg)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Producto 4: Mini Snacks de Pechuga -->
-            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
-                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Mini Snacks de Pechuga para Niños">
-                    <img id="img-4" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Mini Snacks de Pechuga" class="w-full h-full object-cover">
-                </div>
-                <div class="p-5">
-                    <h4 class="text-2xl font-bold text-red-900 mb-2">Mini Snacks de Pechuga</h4>
-                    <p class="text-gray-600 text-sm mb-4">Deditos de pechuga listos para freír. ¡El snack favorito de los más pequeños!</p>
-                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
-                        Comprar (400g)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Producto 5: Filetes de Pechuga -->
-            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
-                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Filetes de Pechuga Apanados de alta calidad">
-                    <img id="img-5" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Filetes de Pechuga" class="w-full h-full object-cover">
-                </div>
-                <div class="p-5">
-                    <h4 class="text-2xl font-bold text-red-900 mb-2">Filetes de Pechuga Apanados</h4>
-                    <p class="text-gray-600 text-sm mb-4">Pechuga entera con un empanizado dorado perfecto. ¡El clásico que no falla!</p>
-                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
-                        Comprar (600g)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Producto 6: Muslos Deshuesados -->
-            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
-                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Muslos Deshuesados de Pollo listos para cocinar">
-                    <img id="img-6" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Muslos Deshuesados" class="w-full h-full object-cover">
-                </div>
-                <div class="p-5">
-                    <h4 class="text-2xl font-bold text-red-900 mb-2">Muslos Deshuesados Listos</h4>
-                    <p class="text-gray-600 text-sm mb-4">Más jugosidad, sin hueso para mayor comodidad en tus recetas al horno o asadas.</p>
-                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
-                        Comprar (750g)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Producto 7: Patas de Pollo Frescas -->
-            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
-                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Patas de Pollo Frescas con la piel para sancocho">
-                    <img id="img-7" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Patas de Pollo" class="w-full h-full object-cover">
-                </div>
-                <div class="p-5">
-                    <h4 class="text-2xl font-bold text-red-900 mb-2">Patas de Pollo Frescas</h4>
-                    <p class="text-gray-600 text-sm mb-4">Ideales para caldos y guisos. La base perfecta para el sancocho tradicional valluno.</p>
-                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
-                        Comprar (1.5 Kg)
-                    </button>
-                </div>
-            </div>
-
-            <!-- Producto 8: Pollo Entero Despresado -->
-            <div class="product-card bg-white rounded-xl shadow-xl card-symbol overflow-hidden transform cursor-pointer">
-                <div class="h-48 bg-gray-100 flex items-center justify-center relative image-container" data-product="Pollo Entero Despresado en partes iguales, fresco">
-                    <img id="img-8" src="https://placehold.co/600x400/FBBF24/991B1B?text=Cargando..." alt="Pollo Despresado" class="w-full h-full object-cover">
-                </div>
-                <div class="p-5">
-                    <h4 class="text-2xl font-bold text-red-900 mb-2">Pollo Despresado Listo</h4>
-                    <p class="text-gray-600 text-sm mb-4">Las piezas básicas del pollo, cortadas y listas para cualquier gran comida familiar.</p>
-                    <button class="w-full btn-primary text-white font-extrabold py-3 rounded-xl shadow-lg">
-                        Comprar (1.8 Kg)
-                    </button>
-                </div>
-            </div>
-
-        </div> <!-- Fin Grid -->
-    </main>
-
-    <!-- 5. Pie de Página (Footer) -->
-    <footer class="header-bg mt-16">
-        <div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8 text-center">
-            <div class="flex items-center justify-center mb-4">
-                <span class="text-4xl mr-3" aria-label="Delivery Truck Emoji">🚚</span>
-                <p class="text-white text-xl font-bold">¡Llevamos la tradición a tu mesa!</p>
-            </div>
-            <p class="accent-color text-sm">© 2025 Vallunos. El sabor auténtico del Valle.</p>
+            <button onclick="nextSlide()" class="bg-green-600 hover:bg-green-500 text-white px-5 py-2 rounded-lg shadow-lg transition transform hover:scale-105 font-bold flex items-center gap-2 text-sm md:text-base">
+                Siguiente <i class="fas fa-arrow-right"></i>
+            </button>
         </div>
-    </footer>
+    </div>
 
-    <!-- Script de Interacción y Generación de Imágenes (IMAGEN-4.0-GENERATE-001) -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // --- Configuración Global ---
-            const IMAGE_MODEL = 'imagen-4.0-generate-001';
-            const API_KEY = ""; // La clave se inyecta en el entorno de Canvas
-            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${IMAGE_MODEL}:predict?key=${API_KEY}`;
-            const products = [
-                { id: 1, prompt: "Gourmet, brightly lit photo of seasoned chicken skewers (pinchos) ready for grilling, close-up, high detail. Shot on a rustic wooden board." },
-                { id: 2, prompt: "Appetizing photo of rustic chicken sausages (chorizos) with ranchero spices, sizzling on a grill, deep colors, fresh herbs." },
-                { id: 3, prompt: "Close-up of golden, crunchy fried chicken wings (alas apanadas) stacked on a wooden board, high saturation, steam rising." },
-                { id: 4, prompt: "Photo of small, crispy chicken nuggets (deditos de pechuga) served on a colorful platter with ketchup and dipping sauces, perfect for children." },
-                { id: 5, prompt: "Restaurant-quality photo of two large, breaded chicken fillets (filetes de pechuga) on a white plate, served with lemon slice, high contrast." },
-                { id: 6, prompt: "Juicy, marinated, boneless chicken thighs (muslos deshuesados) arranged neatly on butcher paper, fresh cilantro and lime in the background." },
-                { id: 7, prompt: "Clean, close-up shot of raw, fresh chicken legs (patas de pollo) with skin, suitable for soup or stew, placed on a light background." },
-                { id: 8, prompt: "Assortment of raw, fresh, cut chicken parts (pollo despresado) beautifully packaged and labelled for family sale, emphasizing quality and freshness." }
-            ];
-            const maxRetries = 3;
-
-            const progressBar = document.getElementById('progress-bar');
-            const productGrid = document.getElementById('product-grid');
-            const loadingContainer = document.getElementById('loading-container');
-
-            // --- Funciones del Modal (en lugar de alert()) ---
-            function showModal(title, message) {
-                if (document.getElementById('custom-alert-modal')) {
-                    document.getElementById('custom-alert-modal').remove();
-                }
-
-                const modalHTML = `
-                    <div id="custom-alert-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-50">
-                        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 transform transition-all duration-300 scale-100 border-t-8 border-emerald-600">
-                            <h5 class="text-3xl font-black text-red-900 mb-4">${title}</h5>
-                            <p class="text-gray-700 mb-6 text-lg">${message}</p>
-                            <div class="flex justify-end">
-                                <button id="modal-close-btn" class="btn-primary text-white font-bold py-2 px-6 rounded-lg shadow-md hover:shadow-xl">
-                                    ¡Entendido!
-                                </button>
-                            </div>
+        // Updated Data from the new script
+        const slides = [
+            {
+                id: 1,
+                color: "yellow",
+                icon: "fa-sun",
+                category: "Bienvenida",
+                title: "Sueño de Libertad",
+                content: `
+                    <p class="text-lg md:text-xl text-gray-700 leading-relaxed mb-6">
+                        "¡Buen día a todos! Es un honor presentarles hoy al <strong>Colectivo Siembra</strong>."
+                    </p>
+                    <blockquote class="border-l-4 border-yellow-500 pl-4 italic text-gray-600 my-6 text-lg bg-yellow-50/50 py-2 pr-2 rounded-r">
+                        "La Siembra Colectiva es un sueño de libertad, donde las semillas nativas germinan en el jardín de la revolución."
+                    </blockquote>
+                    <div class="bg-yellow-100 p-4 rounded-lg flex items-start gap-3">
+                        <i class="fas fa-users text-yellow-600 mt-1"></i>
+                        <p class="text-gray-800 text-sm md:text-base">
+                            No somos solo un grupo de trabajo; somos un <strong>movimiento estudiantil y comunitario</strong> que busca transformar la realidad rural mediante la unión del conocimiento técnico y la tierra.
+                        </p>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                color: "blue",
+                icon: "fa-hand-holding-water",
+                category: "Nuestra Misión",
+                title: "Responsabilidad y Saberes",
+                content: `
+                    <div class="grid md:grid-cols-2 gap-6 h-full items-center">
+                        <div class="bg-blue-50 p-6 rounded-xl border border-blue-100 h-full flex flex-col justify-center">
+                            <h3 class="text-blue-800 font-bold mb-3 uppercase text-xs tracking-wider flex items-center gap-2">
+                                <i class="fas fa-bullseye"></i> Misión
+                            </h3>
+                            <p class="text-gray-700 text-sm md:text-base leading-relaxed">
+                                Promover el <strong>desarrollo sostenible</strong> en comunidades rurales, fortaleciendo cadenas productivas y fomentando el uso responsable de las plantas, incluidas las <strong>enteógenas</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100 h-full flex flex-col justify-center">
+                            <h3 class="text-indigo-800 font-bold mb-3 uppercase text-xs tracking-wider flex items-center gap-2">
+                                <i class="fas fa-eye"></i> Visión
+                            </h3>
+                            <p class="text-gray-700 text-sm md:text-base leading-relaxed">
+                                Contribuir al <strong>desarrollo integral</strong> de estas comunidades a través de prácticas que sean, ante todo, responsables y sostenibles.
+                            </p>
                         </div>
                     </div>
-                `;
-                document.body.insertAdjacentHTML('beforeend', modalHTML);
-
-                const modal = document.getElementById('custom-alert-modal');
-                const closeBtn = document.getElementById('modal-close-btn');
-
-                closeBtn.addEventListener('click', () => modal.remove());
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal) modal.remove();
-                });
+                `
+            },
+            {
+                id: 3,
+                color: "purple",
+                icon: "fa-flask",
+                category: "Investigación",
+                title: "Plantas Enteógenas",
+                content: `
+                    <div class="space-y-5">
+                        <p class="text-gray-700">
+                            No nos limitamos al reconocimiento cultural. Nuestro objetivo es <strong>impulsar el uso responsable</strong> mediante el desarrollo investigativo.
+                        </p>
+                        
+                        <div class="bg-purple-50 p-5 rounded-xl border-l-4 border-purple-500 relative overflow-hidden">
+                            <i class="fas fa-cannabis absolute -right-4 -bottom-4 text-6xl text-purple-200 opacity-50"></i>
+                            <h4 class="font-bold text-purple-800 mb-2">Del Saber Tradicional a la Ciencia</h4>
+                            <p class="text-sm text-gray-700 mb-3">Ejemplo: <strong>Cannabis sativa</strong> (Semillero de Investigación en Cáñamo).</p>
+                            <ul class="text-sm text-gray-600 space-y-1 ml-4 list-disc">
+                                <li>Clonación de variedad "mango biche".</li>
+                                <li>Producción de tejidos vegetales y papel.</li>
+                                <li>Compuestos medicinales (Cáncer, SIDA).</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                color: "green",
+                icon: "fa-map-marked-alt",
+                category: "Impacto Regional",
+                title: "Proyectos en el Cauca y Valle",
+                content: `
+                    <p class="text-gray-700 mb-4 text-sm">Llevamos la investigación directamente a lxs campesinxs mediante talleres y capacitaciones.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-green-50 p-4 rounded-lg border-t-4 border-green-500 hover:shadow-md transition">
+                            <div class="text-green-600 text-xl mb-2"><i class="fas fa-seedling"></i></div>
+                            <strong class="text-green-800 block text-sm mb-1">Siembra Extensión</strong>
+                            <span class="text-xs text-gray-600">Huertas comunitarias productivas.</span>
+                        </div>
+                        <div class="bg-teal-50 p-4 rounded-lg border-t-4 border-teal-500 hover:shadow-md transition">
+                            <div class="text-teal-600 text-xl mb-2"><i class="fas fa-recycle"></i></div>
+                            <strong class="text-teal-800 block text-sm mb-1">Siembra Ambiental</strong>
+                            <span class="text-xs text-gray-600">Transformación de residuos en abono.</span>
+                        </div>
+                        <div class="bg-pink-50 p-4 rounded-lg border-t-4 border-pink-500 hover:shadow-md transition">
+                            <div class="text-pink-600 text-xl mb-2"><i class="fas fa-heart"></i></div>
+                            <strong class="text-pink-800 block text-sm mb-1">Siembra Cultura</strong>
+                            <span class="text-xs text-gray-600">Apoyo emocional y eventos ("Rave the End").</span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                color: "red",
+                icon: "fa-project-diagram",
+                category: "Juntanzas",
+                title: "Nuestras Alianzas",
+                content: `
+                    <div class="flex flex-col h-full justify-center">
+                        <p class="text-lg text-gray-700 mb-6 text-center">
+                            "La investigación técnica es el puente hacia un desarrollo agrícola digno."
+                        </p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <span class="px-4 py-2 bg-white border border-gray-200 rounded-full shadow-sm text-gray-700 font-semibold flex items-center gap-2">
+                                <i class="fas fa-university text-red-500"></i> UNAL Colombia
+                            </span>
+                            <span class="px-4 py-2 bg-white border border-gray-200 rounded-full shadow-sm text-gray-700 font-semibold flex items-center gap-2">
+                                <i class="fas fa-cog text-orange-500"></i> SENA
+                            </span>
+                            <span class="px-4 py-2 bg-white border border-gray-200 rounded-full shadow-sm text-gray-700 font-semibold flex items-center gap-2">
+                                <i class="fas fa-leaf text-green-500"></i> AGROSAVIA
+                            </span>
+                            <span class="px-4 py-2 bg-white border border-gray-200 rounded-full shadow-sm text-gray-700 font-semibold flex items-center gap-2">
+                                <i class="fas fa-hand-holding-heart text-pink-500"></i> Fundación WWB
+                            </span>
+                            <span class="px-4 py-2 bg-white border border-gray-200 rounded-full shadow-sm text-gray-700 font-semibold flex items-center gap-2">
+                                <i class="fas fa-building text-blue-500"></i> Alcaldías Locales
+                            </span>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                color: "gray",
+                icon: "fa-door-open",
+                category: "Conclusión",
+                title: "Invitación al Cambio",
+                content: `
+                    <div class="text-center flex flex-col items-center justify-center h-full">
+                        <div class="mb-6 max-w-2xl">
+                            <p class="text-xl text-gray-700 italic leading-relaxed">
+                                "Lxs invitamos a ser parte de nuestros procesos, a recuperar los saberes ancestrales y a ayudarnos a construir un futuro sostenible."
+                            </p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-gray-800 to-gray-900 text-white p-6 rounded-xl shadow-2xl transform transition hover:scale-105 border border-gray-700 max-w-lg w-full">
+                            <div class="text-4xl text-yellow-400 mb-2"><i class="fas fa-seedling"></i></div>
+                            <h2 class="text-2xl font-bold text-white mb-2">¡Súmense al Colectivo!</h2>
+                            <p class="opacity-80 text-sm">Transformemos juntos nuestro entorno.</p>
+                        </div>
+                        
+                        <p class="mt-8 text-gray-500 font-medium">¡Muchas gracias!</p>
+                    </div>
+                `
             }
+        ];
 
-            // --- Lógica de Generación de Imagen (Con Reintento Exponencial) ---
-            async function fetchWithRetry(url, options, retries = 0) {
-                try {
-                    const response = await fetch(url, options);
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    return await response.json();
-                } catch (error) {
-                    if (retries < maxRetries) {
-                        const delay = Math.pow(2, retries) * 1000; // 1s, 2s, 4s...
-                        await new Promise(resolve => setTimeout(resolve, delay));
-                        return fetchWithRetry(url, options, retries + 1);
-                    }
-                    console.error("Failed after max retries:", error);
-                    throw error;
-                }
+        let currentSlide = 0;
+
+        function renderSlide(index) {
+            const container = document.getElementById('slide-container');
+            const slide = slides[index];
+            
+            // Define header colors based on slide color
+            let accentColor = '#6B7280'; // gray default
+            let bgLight = 'bg-gray-50';
+            
+            if(slide.color === 'yellow') { accentColor = '#EAB308'; bgLight = 'bg-yellow-50'; }
+            if(slide.color === 'blue')   { accentColor = '#3B82F6'; bgLight = 'bg-blue-50'; }
+            if(slide.color === 'green')  { accentColor = '#22C55E'; bgLight = 'bg-green-50'; }
+            if(slide.color === 'purple') { accentColor = '#A855F7'; bgLight = 'bg-purple-50'; }
+            if(slide.color === 'red')    { accentColor = '#EF4444'; bgLight = 'bg-red-50'; }
+            if(slide.color === 'teal')   { accentColor = '#14B8A6'; bgLight = 'bg-teal-50'; }
+            
+            container.innerHTML = `
+                <div class="slide-enter glass-panel w-full h-full rounded-2xl shadow-2xl p-6 md:p-10 border-t-8 flex flex-col relative custom-scroll overflow-y-auto" style="border-top-color: ${accentColor}">
+                    
+                    <div class="flex items-start justify-between mb-6 border-b pb-4 border-gray-100 shrink-0">
+                        <div>
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full" style="background-color: ${accentColor}"></span>
+                                ${slide.category}
+                            </h2>
+                            <h1 class="text-2xl md:text-4xl font-bold text-gray-800 leading-tight">${slide.title}</h1>
+                        </div>
+                        <div class="text-4xl opacity-10 hidden md:block" style="color: ${accentColor}">
+                            <i class="fas ${slide.icon}"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 flex flex-col justify-center">
+                        ${slide.content}
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-gray-100 flex justify-between text-gray-400 text-[10px] md:text-xs uppercase tracking-widest shrink-0">
+                        <span>Colectivo Siembra</span>
+                        <span>${slide.category}</span>
+                    </div>
+                </div>
+            `;
+
+            // Update Counter
+            document.getElementById('slide-counter').innerText = `${index + 1} / ${slides.length}`;
+            
+            // Update Dots
+            const dotsContainer = document.getElementById('dots-container');
+            dotsContainer.innerHTML = slides.map((_, i) => `
+                <button onclick="goToSlide(${i})" class="w-2 h-2 md:w-3 md:h-3 rounded-full transition-all duration-300 ${i === index ? 'bg-white scale-125 shadow-glow' : 'bg-white/30 hover:bg-white/50'}"></button>
+            `).join('');
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                renderSlide(currentSlide);
             }
+        }
 
-            async function generateImage(product, index) {
-                const payload = {
-                    instances: [{ prompt: product.prompt }],
-                    parameters: { "sampleCount": 1 }
-                };
-
-                const options = {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                };
-
-                try {
-                    const result = await fetchWithRetry(API_URL, options);
-                    const base64Data = result?.predictions?.[0]?.bytesBase64Encoded;
-
-                    if (base64Data) {
-                        const imageUrl = `data:image/png;base64,${base64Data}`;
-                        const imgElement = document.getElementById(`img-${product.id}`);
-                        if (imgElement) {
-                            imgElement.src = imageUrl;
-                            imgElement.alt = product.prompt;
-                        }
-                    } else {
-                        throw new Error("No image data received.");
-                    }
-                } catch (error) {
-                    console.error(`Error generando imagen para el producto ${product.id}:`, error);
-                    // Fallback to a themed placeholder on failure
-                    const imgElement = document.getElementById(`img-${product.id}`);
-                    if (imgElement) {
-                        imgElement.src = `https://placehold.co/600x400/991B1B/FBBF24?text=ERROR+AL+CARGAR+IMAGEN`;
-                    }
-                } finally {
-                    // Update progress bar
-                    const newProgress = ((index + 1) / products.length) * 100;
-                    progressBar.style.width = `${newProgress}%`;
-                }
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                renderSlide(currentSlide);
             }
+        }
 
-            // --- Inicialización: Generar todas las imágenes ---
-            async function initializeGallery() {
-                const imageGenerationPromises = products.map((product, index) =>
-                    generateImage(product, index)
-                );
+        function goToSlide(index) {
+            currentSlide = index;
+            renderSlide(currentSlide);
+        }
 
-                await Promise.all(imageGenerationPromises);
-
-                // Ocultar barra de carga y mostrar grid
-                loadingContainer.style.display = 'none';
-                productGrid.classList.remove('opacity-0');
-                productGrid.classList.add('opacity-100');
-
-                // Bindear eventos de compra
-                document.querySelectorAll('.product-card button').forEach(button => {
-                    button.addEventListener('click', (e) => {
-                        const productName = e.target.closest('.product-card').querySelector('h4').textContent;
-                        showModal(`Añadir a Carrito: ${productName}`, `¡Has seleccionado ${productName}! Las imágenes han sido generadas por IA para hacer este sitio más llamativo. Para comprar de verdad, usa el botón "PIDE AQUÍ!" en la cabecera o los botones flotantes de contacto.`);
-                    });
-                });
-            }
-
-            // Iniciar la galería al cargar la página
-            initializeGallery();
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Space') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
         });
+
+        // Initial Render
+        renderSlide(0);
     </script>
 </body>
 </html>
